@@ -334,20 +334,7 @@ A workflow that can be called by another workflow using `workflow_call`.
 
 Let's practice like a real DevOps interview. I'll evaluate your answer, explain corrections and give the next question.
 
-**GitHub Actions quiz**
-
-Question 1 of 5
-
-**What is GitHub Actions?**
-
-A. A cloud storage service
-
-B. A CI/CD automation platform
-
-C. A container orchestration tool
-
-D. A source code editor
-
-Check answer
 
 My recommendation: Prepare these 38 questions, then practice real-world GitHub Actions CI/CD scenarios for AWS, Docker, Kubernetes and Terraform.
+
+By Nasa
