@@ -338,3 +338,186 @@ Let's practice like a real DevOps interview. I'll evaluate your answer, explain 
 My recommendation: Prepare these 38 questions, then practice real-world GitHub Actions CI/CD scenarios for AWS, Docker, Kubernetes and Terraform.
 
 By Nasa
+
+
+# **Difference between Jenkins and GitHub Actions**
+
+Both Jenkins and GitHub Actions are CI/CD automation tools used to build, test and deploy applications. However, they differ in architecture, setup, maintenance and integration.
+
+## **1. Jenkins vs GitHub Actions**
+
+[Securing Your Jenkins CI/CD Pipeline: Best Practices for Safe Deployments  | 01](https://images.openai.com/static-rsc-4/Smr8lKaeFYANHHIIlT_nCgQnLcwf6XcgTN3ZSHlaLBnl3nj5CbqEMomoYyFt-5r2_CFznxXcikUKr0dK27TwrN9dU0O9Jq1R_1XCpnma17ScuSBACdbj_ZXjqSjGyg9ICfZBL-2DK6WGhk4VRbMmpjAlotTgDUlR_vZ9EVsSXT4?purpose=inline)
+
+**Jenkins**
+
+Self-managed automation server
+
+[CI/CD Pipeline Comparison: GitHub Actions vs Jenkins vs GitLab CI/CD vs Bambo | by Vishal | Medium](https://images.openai.com/static-rsc-4/Z3VyGlOwZMhaJkUPz5ihRa-twY8AnV9V_pN5qLubWvY9e2ES4ocAtb9kjGwG2q8EKZKT6qkZxGXes16LvLg-IqqnzIoEXc-_uoz-YEBbHONzr6orhE4aIPOMgQXOGaQ1U-9HQzVq5OpXlObUtJzHTJ9J17agsXs3ya4ijnlSQTU?purpose=inline)
+
+**GitHub Actions**
+
+GitHub-integrated automation platform
+
+| Feature       | Jenkins                                      | GitHub Actions                              |
+| ------------- | -------------------------------------------- | ------------------------------------------- |
+| Type          | Open-source automation server                | CI/CD platform integrated with GitHub       |
+| Installation  | Usually self-hosted                          | GitHub-hosted or self-hosted runners        |
+| Configuration | Jenkinsfile                                  | YAML workflow                               |
+| Language      | Groovy-based pipeline                        | YAML + shell/PowerShell                     |
+| Controller    | Jenkins controller                           | GitHub manages orchestration                |
+| Agents        | Jenkins agents                               | GitHub Actions runners                      |
+| Plugins       | Large plugin ecosystem                       | Marketplace actions                         |
+| Maintenance   | You manage server and upgrades               | GitHub manages hosted service               |
+| Scalability   | Configure agents and infrastructure          | Hosted runners or self-hosted runners       |
+| Integration   | Many tools through plugins                   | Strong GitHub integration                   |
+| Cost          | Software is free; infrastructure costs apply | Free usage quotas and paid usage options    |
+| Security      | Manage credentials and server security       | Secrets, permissions, environments and OIDC |
+
+## **2. Architecture difference**
+
+**Jenkins architecture**
+
+**Jenkins Controller**
+
+Pipeline scheduling and management
+
+**Agent 1**
+
+Build
+
+**Agent 2**
+
+Deploy
+
+Agents execute pipeline tasks
+
+**GitHub Actions architecture**
+
+**GitHub Repository**
+
+Workflow YAML
+
+**GitHub Actions orchestration**
+
+**Runner 1**
+
+Build
+
+**Runner 2**
+
+Deploy
+
+## **3. Pipeline syntax difference**
+
+**Jenkins – Jenkinsfile**
+
+```
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building application'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application'
+            }
+        }
+    }
+}
+```
+
+**GitHub Actions – workflow\.yml**
+
+```
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Build
+        run: echo "Building application"
+
+      - name: Test
+        run: echo "Running tests"
+
+      - name: Deploy
+        run: echo "Deploying application"
+```
+
+## **4. Advantages and disadvantages**
+
+| Jenkins                                  | GitHub Actions                                    |
+| ---------------------------------------- | ------------------------------------------------- |
+| Highly customizable                      | Easy GitHub integration                           |
+| Extensive plugin ecosystem               | Easy YAML configuration                           |
+| Full infrastructure control              | Less maintenance with hosted runners              |
+| Works with many source control platforms | Best experience with GitHub repositories          |
+| Requires server maintenance              | Hosted runner availability and usage limits apply |
+
+## **5. Real-world DevOps example**
+
+Suppose you have an application deployed on AWS EKS.
+
+Both tools can implement this pipeline:
+
+1
+
+Developer pushes code to GitHub
+
+2
+
+Build application using Maven
+
+3
+
+Run unit tests
+
+4
+
+Perform SonarQube analysis
+
+5
+
+Build Docker image
+
+6
+
+Push image to Amazon ECR
+
+7
+
+Deploy to AWS EKS using Helm
+
+The pipeline logic can be implemented in either Jenkins or GitHub Actions.
+
+## **6. Which should you learn?**
+
+For your DevOps career, I recommend knowing both:
+
+- **Jenkins:** Learn controllers, agents, plugins, credentials, shared libraries, declarative pipelines and scripted pipelines.
+- **GitHub Actions:** Learn workflows, events, jobs, runners, artifacts, secrets, reusable workflows, environments and Terraform integration.
+
+**Interview answer:**
+
+"Jenkins is an open-source, self-hosted automation server that provides extensive customization through plugins and pipeline scripts. GitHub Actions is a CI/CD automation platform integrated into GitHub that uses YAML workflows and GitHub-hosted or self-hosted runners. Jenkins offers greater infrastructure control, while GitHub Actions offers simpler GitHub-native automation with less maintenance when using hosted runners."
